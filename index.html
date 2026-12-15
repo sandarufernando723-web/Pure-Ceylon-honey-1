@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pure Ceylon Honey | Natural Bee Honey, Honeycomb & Beeswax</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-cream: #fbf7ef;
+            --bg-warm: #f4ecdc;
+            --surface: #ffffff;
+            --surface-soft: #fdfaf3;
+            --ink-dark: #1d261b;
+            --ink-muted: #556052;
+            --forest: #243b24;
+            --forest-deep: #172717;
+            --honey: #d98a1c;
+            --honey-deep: #b36b09;
+            --honey-light: #f9e8c6;
+            --border: #e6d8bd;
+            --shadow-sm: 0 6px 20px rgba(29, 38, 27, 0.06);
+            --shadow-md: 0 14px 34px rgba(29, 38, 27, 0.10);
+            --shadow-lg: 0 24px 54px rgba(23, 39, 23, 0.16);
+            --radius-xl: 26px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--ink-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: "Cormorant Garamond", "Noto Sans Sinhala", serif;
+        }
+
+        .sinhala-sub {
+            font-family: "Noto Sans Sinhala", sans-serif;
+            color: var(--honey-deep);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Top Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            background: rgba(251, 247, 239, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 70px;
+        }
+
+        .brand-logo-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            padding: 4px 0;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .brand-logo-btn:hover {
+            opacity: 0.92;
+        }
+
+        .brand-title-text {
+            display: block;
+            font-size: 1.18rem;
+            font-weight: 700;
+            line-height: 1.08;
+            color: var(--ink-dark);
+        }
+
+        .brand-sub-text {
+            display: block;
+            font-size: 0.66rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        @media (min-width: 640px) {
+            .brand-title-text {
+                font-size: 1.35rem;
+            }
+            .brand-sub-text {
+                font-size: 0.7rem;
+            }
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 24px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--honey-deep);
+        }
+
+        @media (min-width: 860px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-order-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: linear-gradient(135deg, var(--honey), var(--honey-deep));
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(179, 107, 9, 0.24);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 640px) {
+            .btn-order-nav {
+                padding: 10px 18px;
+                font-size: 0.88rem;
+                gap: 8px;
+            }
+        }
+
+        .btn-order-nav:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(179, 107, 9, 0.32);
+        }
+
+        .cart-pill-count {
+            background: #fff;
+            color: var(--forest-deep);
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: var(--radius-pill);
+        }
+
+        .menu-toggle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-dark);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 860px) {
+            .menu-toggle-btn {
+                display: none;
+            }
+        }
+
+        .mobile-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            padding: 14px 20px 20px;
+            background: var(--bg-cream);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            text-decoration: none;
+            color: var(--ink-dark);
+            font-weight: 600;
+            padding: 6px 0;
+        }
+
+        /* Hero Section with Banner Support */
+        .hero {
+            position: relative;
+            padding: 42px 0 56px;
+            background:
+                linear-gradient(180deg, rgba(251, 247, 239, 0.92) 0%, rgba(245, 236, 219, 0.90) 100%),
+                url("banner.jpg") center / cover no-repeat,
+                radial-gradient(circle at 85% 15%, rgba(217, 138, 28, 0.16), transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(36, 59, 36, 0.10), transparent 45%),
+                linear-gradient(180deg, #fbf7ef 0%, #f5ecdb 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 34px;
+            align-items: center;
+        }
+
+        @media (min-width: 920px) {
+            .hero-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 44px;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--honey-light);
+            color: var(--honey-deep);
+            border: 1px solid #ebd09c;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-family: "Cormorant Garamond", "Noto Sans Sinhala", serif;
+            font-size: clamp(2.35rem, 5vw, 3.85rem);
+            line-height: 1.08;
+            color: var(--ink-dark);
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: var(--honey-deep);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            color: var(--ink-muted);
+            font-size: 1rem;
+            max-width: 560px;
+            margin-bottom: 24px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: var(--forest);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-deep);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-dark);
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--honey);
+            background: var(--surface-soft);
+        }
+
+        .hero-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 540px;
+        }
+
+        .mini-stat {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 14px;
+        }
+
+        .mini-stat strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--forest);
+        }
+
+        .mini-stat span {
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+        }
+
+        /* Featured Hero Card (Honeycomb) */
+        .featured-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .featured-top-tag {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--honey-deep);
+        }
+
+        .visual-stage {
+            position: relative;
+            height: 230px;
+            border-radius: var(--radius-lg);
+            background: #ffffff;
+            border: 1px solid #eed9ae;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 16px;
+            padding: 12px;
+        }
+
+        .visual-stage img.custom-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .nutrition-box {
+            width: 100%;
+            height: 100%;
+            background: #fffdf8;
+            border: 1px solid #e5cfa3;
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.8rem;
+        }
+
+        .nutrition-box h4 {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--forest);
+            border-bottom: 1px dashed #dec38d;
+            padding-bottom: 4px;
+            margin-bottom: 2px;
+        }
+
+        .nutri-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--ink-dark);
+        }
+
+        .nutri-meta {
+            font-size: 0.73rem;
+            color: var(--ink-muted);
+            line-height: 1.4;
+            margin-top: 2px;
+        }
+
+        /* Section Headings */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-warm {
+            background: var(--bg-warm);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .section-head h2 {
+            font-family: "Cormorant Garamond", "Noto Sans Sinhala", serif;
+            font-size: clamp(2rem, 3.8vw, 2.85rem);
+            line-height: 1.12;
+            color: var(--ink-dark);
+        }
+
+        .section-head p {
+            max-width: 520px;
+            color: var(--ink-muted);
+            font-size: 0.94rem;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: #d9b87c;
+        }
+
+        .card-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .pill-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--honey-light);
+            color: var(--honey-deep);
+        }
+
+        .mini-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-ghost-sm {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--ink-dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-ghost-sm:hover,
+        .btn-ghost-sm.active {
+            background: var(--forest);
+            color: #fff;
+            border-color: var(--forest);
+        }
+
+        .card-title {
+            font-family: "Cormorant Garamond", "Noto Sans Sinhala", serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--ink-dark);
+        }
+
+        .card-desc {
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            margin-top: 4px;
+        }
+
+        .size-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .size-btn {
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--ink-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .size-btn.active {
+            background: var(--honey);
+            color: #fff;
+            border-color: var(--honey);
+        }
+
+        .price-add-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0e6d2;
+        }
+
+        .price-label {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            display: block;
+        }
+
+        .price-val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--forest);
+        }
+
+        .btn-add {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: none;
+            background: var(--forest);
+            color: #fff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .btn-add:hover {
+            background: var(--honey-deep);
+        }
+
+        /* Beeswax Spotlight */
+        .beeswax-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 720px) {
+            .beeswax-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .trust-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        .trust-item strong {
+            display: block;
+            color: var(--ink-dark);
+            margin-bottom: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--forest-deep);
+            color: #f4ecdc;
+            padding: 52px 0 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        @media (min-width: 820px) {
+            .footer-grid {
+                grid-template-columns: 1.3fr 1fr 1fr;
+            }
+        }
+
+        .footer-title {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #f3c168;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .map-link-btn {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: left;
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(243, 193, 104, 0.35);
+            padding: 12px 14px;
+            border-radius: 14px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .map-link-btn:hover {
+            background: rgba(217, 138, 28, 0.2);
+            border-color: #f3c168;
+        }
+
+        .map-link-btn span.map-cta {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #f7cb79;
+        }
+
+        .phone-link {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .phone-link:hover {
+            color: #f3c168;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: rgba(244, 236, 220, 0.7);
+        }
+
+        /* Slide-over Cart Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 22, 15, 0.55);
+            z-index: 90;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .drawer-backdrop.open {
+            display: flex;
+        }
+
+        .drawer-panel {
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: var(--bg-cream);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            overflow-y: auto;
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.22);
+        }
+
+        .drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 11px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            margin-top: 8px;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: #1ea853;
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #178a43;
+        }
+    </style>
+</head>
+<body>
+    <input type="file" id="photoUploadInput" accept="image/*" style="display: none;" />
+    <input type="file" id="logoUploadInput" accept="image/*" style="display: none;" />
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-inner">
+            <button type="button" class="brand-logo-btn" id="brandLogoBtn" title="Click to customize logo image">
+                <span id="headerLogoContainer" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
+                <span style="min-width:0;">
+                    <span class="font-display brand-title-text">Pure Ceylon Honey</span>
+                    <span class="brand-sub-text">ස්වභාවික මී පැණි · Tap logo to upload</span>
+                </span>
+            </button>
+
+            <nav class="nav-links">
+                <a href="#products">Products</a>
+                <a href="#beeswax">Pure Beeswax</a>
+                <a href="#contact">Location & Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-order-nav" id="openCartBtn">
+                    <span>Order Now</span>
+                    <span class="cart-pill-count" id="navCartCount">0</span>
+                </button>
+                <button type="button" class="menu-toggle-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+            </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobileDrawer">
+            <a href="#products" class="mobile-nav-link">All Honey Products</a>
+            <a href="#beeswax" class="mobile-nav-link">Pure Beeswax & Candles</a>
+            <a href="#contact" class="mobile-nav-link">Google Maps & Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    ✦ Harvested in Sri Lanka · 100% Pure & Natural
+                </div>
+                <h1>Golden <span>Ceylon Honey</span> & Pure Beeswax</h1>
+                <p class="hero-desc">
+                    Raw apiary honey, comb honey, herbal infusions, and pure beeswax crafted with care. Select your jar size, check per-100g nutrition details, or order directly on WhatsApp.
+                </p>
+
+                <div class="hero-cta-row">
+                    <a href="#products" class="btn-primary">Explore Honey Catalog ↓</a>
+                    <button type="button" class="btn-secondary" id="heroOrderBtn">WhatsApp Order & Cart</button>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="mini-stat">
+                        <strong>100% Natural</strong>
+                        <span>Unblended nectar</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>50g – 600g</strong>
+                        <span>Flexible jar sizes</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>Direct WhatsApp</strong>
+                        <span>Fast local ordering</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Honeycomb Card -->
+            <div class="featured-card" id="featuredHoneycombCard"></div>
+        </div>
+    </section>
+
+    <!-- Main Honey Products Section -->
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="sinhala-sub">මී පැණි එකතුව</span>
+                    <h2>Pure & Infused Honey Varieties</h2>
+                </div>
+                <p>
+                    Choose a weight to view official Sri Lankan Rupee (Rs.) pricing, toggle <strong>Nutrition</strong> for per-100g facts, or upload your own bottle photos.
+                </p>
+            </div>
+
+            <div class="products-grid" id="honeyProductsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Pure Beeswax Spotlight -->
+    <section class="section section-warm" id="beeswax">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="sinhala-sub">පිරිසිදු මී ඉටි</span>
+                    <h2>Pure Beeswax Collection</h2>
+                </div>
+                <p>
+                    Clean, golden beeswax blocks and hand-poured candles sourced from our apiary.
+                </p>
+            </div>
+
+            <div class="beeswax-grid" id="beeswaxGrid"></div>
+
+            <div class="trust-strip">
+                <div class="trust-item">
+                    <strong>Authentic Sri Lankan Source</strong>
+                    Carefully harvested and packed for freshness.
+                </div>
+                <div class="trust-item">
+                    <strong>Transparent Per-100g Nutrition</strong>
+                    Energy 140kj / 322 kcal, Carbs 82.4g, Protein 0.3g, Fat 0g.
+                </div>
+                <div class="trust-item">
+                    <strong>Direct Order Support</strong>
+                    Order via WhatsApp on 071 6979 410 or 038 2251 022.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div id="footerLogoContainer" style="margin-bottom: 12px;"></div>
+                    <p style="font-size:0.88rem; color:rgba(244,236,220,0.82); max-width:340px;">
+                        Pure Ceylon Honey brings authentic natural bee honey, honeycomb, herbal infusions, and pure beeswax directly to your table.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="footer-title">
+                        Location (Tap to Open Google Maps)
+                    </div>
+                    <a
+                        class="map-link-btn"
+                        href="https://www.google.com/maps/search/?api=1&query=106%2F1%2C+Newdawa%2C+Aruggoda%2C+Alubomulla%2C+Sri+Lanka"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <strong>No. 106/1, Newdawa, Aruggoda, Alubomulla</strong>
+                        <span style="font-size:0.82rem; color:#e6d8bd;">අලුබෝමුල්ල, අරුග්ගොඩ, නෙව්දාව, අංක 106/1</span>
+                        <span class="map-cta">Open in Google Maps ↗</span>
+                    </a>
+                </div>
+
+                <div>
+                    <div class="footer-title">
+                        Phone & WhatsApp
+                    </div>
+                    <a href="tel:0716979410" class="phone-link">Mobile / WhatsApp: 071 6979 410</a>
+                    <a href="tel:0382251022" class="phone-link">Landline: 038 2251 022</a>
+                    <p style="font-size:0.8rem; color:rgba(244,236,220,0.75); margin-top:8px;">
+                        Click any product's <strong>Add to Order</strong> button to build your WhatsApp order message.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="yearSpan"></span> Pure Ceylon Honey. All rights reserved.</span>
+                <span>Prices in Sri Lankan Rupees (Rs.)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart & WhatsApp Order Drawer -->
+    <div class="drawer-backdrop" id="cartDrawer">
+        <div class="drawer-panel">
+            <div>
+                <div class="drawer-head">
+                    <div>
+                        <h3 class="font-display" style="font-size:1.55rem;">Your Honey Order</h3>
+                        <span style="font-size:0.78rem; color:var(--ink-muted);">Sent directly to WhatsApp (071 6979 410)</span>
+                    </div>
+                    <button type="button" class="close-btn" id="closeCartBtn">✕</button>
+                </div>
+
+                <div id="cartItemsContainer" style="margin-top: 14px;"></div>
+
+                <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);">
+                    <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem;">
+                        <span>Estimated Total</span>
+                        <span id="cartTotalVal" style="color:var(--forest);">Rs. 0</span>
+                    </div>
+
+                    <input type="text" id="customerNameInput" class="input-field" placeholder="Your Name (ඔබගේ නම)" />
+                    <input type="text" id="customerAddressInput" class="input-field" placeholder="Delivery Address / Town (ලිපිනය)" />
+
+                    <button type="button" class="btn-whatsapp" id="sendWhatsAppOrderBtn">
+                        Send Order on WhatsApp →
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="btn-secondary" id="clearCartBtn" style="width:100%;">Clear Cart</button>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "94716979410";
+        const DEFAULT_LOGO_FILE = "image_4e8661.jpg";
+
+        const DEFAULT_PRODUCT_PHOTOS = {
+            "bee-honey": "image_dae811.jpg",
+            "bee-honey__50g": "image_c7685a.jpg",
+            "bee-honey__200g": "image_35aaa4.jpg",
+            "bee-honey__250g": "image_5d292a.jpg",
+            "bee-honey__400g": "image_c47325.jpg",
+            "bee-honey__600g": "image_02bac6.jpg",
+            "honeycomb": "honeycomb.jpg",
+            "garcinia-honey": "garcinia-honey.jpg",
+            "garlic-honey": "garlic-honey.jpg",
+            "turmeric-honey": "turmeric-honey.jpg",
+            "cinnamon-honey": "cinnamon-honey.jpg",
+            "ginger-honey": "ginger-honey.jpg",
+            "chocolate-honey": "chocolate-honey.jpg",
+            "wild-bambara-honey": "wild-bambara-honey.jpg",
+            "beekeeping-equipment": "beekeeping-equipment.jpg",
+            "beeswax-candles": "beeswax-candles.jpg",
+            "raw-beeswax-blocks": "beeswax-blocks.jpg"
+        };
+
+        const HONEY_PRODUCTS = [
+            {
+                id: "bee-honey",
+                name: "Pure Bee Honey",
+                sinhala: "ස්වභාවික මී පැණි",
+                badge: "Bestseller",
+                desc: "Unprocessed golden Ceylon bee honey with rich floral aroma and natural enzymes.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 450 },
+                    { label: "200g", price: 1490 },
+                    { label: "250g", price: 1800 },
+                    { label: "400g", price: 2790 },
+                    { label: "600g", price: 3950 }
+                ]
+            },
+            {
+                id: "honeycomb",
+                name: "Honeycomb",
+                sinhala: "මී පැණි වද",
+                badge: "Comb Honey",
+                desc: "Fresh raw honeycomb chunks sealed in natural beeswax cells.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 630 },
+                    { label: "200g", price: 2390 },
+                    { label: "250g", price: 2950 }
+                ]
+            },
+            {
+                id: "garcinia-honey",
+                name: "Garcinia Bee Honey",
+                sinhala: "ගොරකා මී පැණි",
+                badge: "Infused",
+                desc: "Pure bee honey infused with traditional Sri Lankan goraka (garcinia).",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 520 },
+                    { label: "200g", price: 1790 },
+                    { label: "250g", price: 2150 }
+                ]
+            },
+            {
+                id: "garlic-honey",
+                name: "Garlic Bee Honey",
+                sinhala: "සුදු ලූණු මී පැණි",
+                badge: "Infused",
+                desc: "Mellow natural honey paired with wholesome garlic cloves for daily wellness.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 520 },
+                    { label: "200g", price: 1790 },
+                    { label: "250g", price: 2150 }
+                ]
+            },
+            {
+                id: "turmeric-honey",
+                name: "Turmeric Bee Honey",
+                sinhala: "කහ මී පැණි",
+                badge: "Infused",
+                desc: "Golden honey blended with vibrant turmeric for warm everyday balance.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 520 },
+                    { label: "200g", price: 1790 },
+                    { label: "250g", price: 2150 }
+                ]
+            },
+            {
+                id: "cinnamon-honey",
+                name: "Cinnamon Bee Honey",
+                sinhala: "කුරුඳු මී පැණි",
+                badge: "Ceylon Spice",
+                desc: "Aromatic Ceylon cinnamon infused into smooth natural bee honey.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 520 },
+                    { label: "200g", price: 1790 },
+                    { label: "250g", price: 2150 }
+                ]
+            },
+            {
+                id: "ginger-honey",
+                name: "Ginger Bee Honey",
+                sinhala: "ඉඟුරු මී පැණි",
+                badge: "Infused",
+                desc: "Warming ginger root steeped in pure bee honey for soothing comfort.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 520 },
+                    { label: "200g", price: 1790 },
+                    { label: "250g", price: 2150 }
+                ]
+            },
+            {
+                id: "chocolate-honey",
+                name: "Chocolate Bee Honey",
+                sinhala: "චොකලට් මී පැණි",
+                badge: "Treat",
+                desc: "Rich cocoa combined with natural honey for a velvety sweet spread.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "50g", price: 520 },
+                    { label: "200g", price: 1790 },
+                    { label: "250g", price: 2150 }
+                ]
+            },
+            {
+                id: "wild-bambara-honey",
+                name: "Wild Bambara Honey",
+                sinhala: "බඹර පැණි",
+                badge: "Wild Harvest",
+                desc: "Wild forest-harvested bambara honey available by WhatsApp inquiry.",
+                hasNutrition: true,
+                sizes: [
+                    { label: "Ask Price", price: null }
+                ]
+            },
+            {
+                id: "beekeeping-equipment",
+                name: "Beekeeping Equipment",
+                sinhala: "මී මැසි පාලන උපකරණ",
+                badge: "Apiary Gear",
+                desc: "Essential tools and equipment for beekeepers. Contact for availability.",
+                hasNutrition: false,
+                sizes: [
+                    { label: "Inquire", price: null }
+                ]
+            }
+        ];
+
+        const BEESWAX_ITEMS = [
+            {
+                id: "beeswax-candles",
+                name: "Candles",
+                sinhala: "මී ඉටි ඉටිපන්දම්",
+                badge: "Pure Beeswax",
+                desc: "Clean-burning natural beeswax candles with a warm golden glow."
+            },
+            {
+                id: "raw-beeswax-blocks",
+                name: "Raw Beeswax Blocks",
+                sinhala: "අමු මී ඉටි කුට්ටි",
+                badge: "Pure Beeswax",
+                desc: "Filtered pure beeswax blocks ready for crafting, sealing, or custom orders."
+            }
+        ];
+
+        const state = {
+            selectedSizeByProduct: {},
+            viewModeByProduct: {},
+            uploadedPhotos: {},
+            customLogo: null,
+            cart: [],
+            pendingUploadKey: null
+        };
+
+        HONEY_PRODUCTS.forEach((p) => {
+            state.selectedSizeByProduct[p.id] = p.sizes[0].label;
+            state.viewModeByProduct[p.id] = "front";
+        });
+
+        function formatRs(amount) {
+            if (amount === null || amount === undefined) return "Ask on WhatsApp";
+            return "Rs. " + Number(amount).toLocaleString("en-US");
+        }
+
+        function renderBrandLogoSvg(lightText = false) {
+            const textColor = lightText ? "#ffffff" : "#1d261b";
+            const subColor = lightText ? "#f3c168" : "#556052";
+            return `
+                <svg width="36" height="32" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M5 17C16 11 32 11 43 17" stroke="#d98a1c" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="24" cy="14" rx="5.5" ry="4" fill="#d98a1c"/>
+                    <path d="M21.5 13H26.5" stroke="#1d261b" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M19.5 10.5L17.5 8M28.5 10.5L30.5 8" stroke="#1d261b" stroke-width="1.5" stroke-linecap="round"/>
+                    <text x="24" y="29" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14" fill="${textColor}">Pure Ceylon</text>
+                    <text x="24" y="37" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.8" fill="${subColor}">HONEY</text>
+                </svg>
+            `;
+        }
+
+        function renderLogos() {
+            const headerEl = document.getElementById("headerLogoContainer");
+            const footerEl = document.getElementById("footerLogoContainer");
+
+            if (state.customLogo) {
+                const imgTag = `<img src="${state.customLogo}" alt="Pure Ceylon Honey Logo" style="height:36px; max-width:44px; width:auto; border-radius:8px; object-fit:contain; background:#fff; padding:2px;" />`;
+                headerEl.innerHTML = imgTag;
+                footerEl.innerHTML = imgTag;
+                return;
+            }
+
+            headerEl.innerHTML = `
+                <img src="${DEFAULT_LOGO_FILE}" alt="Pure Ceylon Honey Logo" style="height:36px; max-width:44px; width:auto; border-radius:8px; object-fit:contain; background:#fff; padding:2px;" onerror="this.outerHTML = renderBrandLogoSvg(false);" />
+            `;
+            footerEl.innerHTML = `
+                <img src="${DEFAULT_LOGO_FILE}" alt="Pure Ceylon Honey Logo" style="height:42px; max-width:54px; width:auto; border-radius:8px; object-fit:contain; background:#fff; padding:3px;" onerror="this.outerHTML = renderBrandLogoSvg(true);" />
+            `;
+        }
+
+        function renderJarSilhouette(sizeLabel, productName) {
+            const dimsMap = {
+                "50g": { w: 54, h: 52, lidW: 40 },
+                "200g": { w: 58, h: 74, lidW: 44 },
+                "250g": { w: 66, h: 70, lidW: 50 },
+                "400g": { w: 76, h: 78, lidW: 58 },
+                "600g": { w: 74, h: 90, lidW: 56 }
+            };
+            const d = dimsMap[sizeLabel] || { w: 64, h: 70, lidW: 48 };
+
+            return `
+                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;">
+                    <div style="width:${d.lidW}px; height:11px; border-radius:4px; background:linear-gradient(90deg, #b8862d, #f5cf76, #b8862d); border:1px solid #8f6418;"></div>
+                    <div style="width:${d.w}px; height:${d.h}px; border-radius:12px 12px 16px 16px; background:linear-gradient(180deg, #f3a826 0%, #cf790c 100%); border:2px solid #8a5308; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:4px; box-shadow:inset 0 0 10px rgba(255,255,255,0.35);">
+                        <span style="background:#fffdf7; color:#1d261b; font-size:0.58rem; font-weight:800; padding:2px 5px; border-radius:4px; text-align:center; line-height:1.15; max-width:95%;">
+                            ${productName.split(" ")[0]}
+                        </span>
+                        <span style="margin-top:4px; background:#1d261b; color:#f7cb79; font-size:0.6rem; font-weight:800; padding:1px 6px; border-radius:999px;">
+                            ${sizeLabel}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNutritionPanel(productName) {
+            return `
+                <div class="nutrition-box">
+                    <h4>Nutrition Facts (Per 100g) · ${productName}</h4>
+                    <div class="nutri-row"><span>Energy</span><span>140kj / 322 kcal</span></div>
+                    <div class="nutri-row"><span>Carbohydrate</span><span>82.4 g</span></div>
+                    <div class="nutri-row"><span>Protein</span><span>0.3 g</span></div>
+                    <div class="nutri-row"><span>Fat</span><span>0 g</span></div>
+                    <div class="nutri-meta">
+                        <strong>Best For:</strong> Daily Wellness, Natural Energy, Immunity boost.<br/>
+                        <strong>Storage:</strong> Store in a cool, dry place. Keep lid tightly closed.
+                    </div>
+                </div>
+            `;
+        }
+
+        function getPhotoKey(productId, sizeLabel) {
+            return `${productId}__${sizeLabel}`;
+        }
+
+        function findBestPhotoForProduct(productId, sizeLabel) {
+            const exactUploaded = state.uploadedPhotos[getPhotoKey(productId, sizeLabel)];
+            if (exactUploaded) return exactUploaded;
+
+            const prefix = `${productId}__`;
+            const anyUploadedForProduct = Object.entries(state.uploadedPhotos).find(
+                ([k, v]) => k.startsWith(prefix) && Boolean(v)
+            );
+            if (anyUploadedForProduct) return anyUploadedForProduct[1];
+
+            return (
+                DEFAULT_PRODUCT_PHOTOS[`${productId}__${sizeLabel}`] ||
+                DEFAULT_PRODUCT_PHOTOS[productId] ||
+                null
+            );
+        }
+
+        function renderCardVisual(productId, sizeLabel, productName, fallbackHtml) {
+            const mode = state.viewModeByProduct[productId] || "front";
+            if (mode === "nutrition") {
+                return renderNutritionPanel(productName);
+            }
+
+            const photoSrc = findBestPhotoForProduct(productId, sizeLabel);
+            if (photoSrc) {
+                const safeFallback = encodeURIComponent(fallbackHtml);
+                return `
+                    <img
+                        src="${photoSrc}"
+                        alt="${productName} ${sizeLabel}"
+                        class="custom-photo"
+                        onerror="this.outerHTML = decodeURIComponent('${safeFallback}');"
+                    />
+                `;
+            }
+            return fallbackHtml;
+        }
+
+        function renderFeaturedHoneycomb() {
+            const comb = HONEY_PRODUCTS.find((p) => p.id === "honeycomb");
+            const activeSize = state.selectedSizeByProduct["honeycomb"];
+            const activeSizeObj = comb.sizes.find((s) => s.label === activeSize) || comb.sizes[0];
+            const container = document.getElementById("featuredHoneycombCard");
+            const fallbackJar = renderJarSilhouette(activeSizeObj.label, comb.name);
+
+            container.innerHTML = `
+                <div class="featured-top-tag">
+                    <span>FEATURED · මී පැණි වද</span>
+                    <span>${activeSizeObj.label}</span>
+                </div>
+
+                <div class="visual-stage">
+                    ${renderCardVisual("honeycomb", activeSizeObj.label, comb.name, fallbackJar)}
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;">
+                    <div>
+                        <h3 class="card-title">${comb.name}</h3>
+                        <span class="sinhala-sub">${comb.sinhala}</span>
+                    </div>
+                    <div class="mini-actions">
+                        <button type="button" class="btn-ghost-sm ${state.viewModeByProduct["honeycomb"] === "front" ? "active" : ""}" onclick="setViewMode('honeycomb', 'front')">Front</button>
+                        <button type="button" class="btn-ghost-sm ${state.viewModeByProduct["honeycomb"] === "nutrition" ? "active" : ""}" onclick="setViewMode('honeycomb', 'nutrition')">Nutrition</button>
+                        <button type="button" class="btn-ghost-sm" onclick="triggerPhotoUpload('honeycomb', '${activeSizeObj.label}')">Photo</button>
+                    </div>
+                </div>
+
+                <div class="size-row" style="margin-bottom:14px;">
+                    ${comb.sizes.map((s) => `
+                        <button type="button" class="size-btn ${s.label === activeSizeObj.label ? "active" : ""}" onclick="selectSize('honeycomb', '${s.label}')">
+                            ${s.label}
+                        </button>
+                    `).join("")}
+                </div>
+
+                <div class="price-add-row">
+                    <div>
+                        <span class="price-label">Official Price (${activeSizeObj.label})</span>
+                        <span class="price-val">${formatRs(activeSizeObj.price)}</span>
+                    </div>
+                    <button type="button" class="btn-add" onclick="handleAddOrInquire('${comb.id}')">
+                        ${activeSizeObj.price !== null ? "Add to Order +" : "WhatsApp Inquiry"}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderHoneyProductsGrid() {
+            const grid = document.getElementById("honeyProductsGrid");
+            grid.innerHTML = HONEY_PRODUCTS.map((product) => {
+                const selectedLabel = state.selectedSizeByProduct[product.id];
+                const sizeObj = product.sizes.find((s) => s.label === selectedLabel) || product.sizes[0];
+                const mode = state.viewModeByProduct[product.id] || "front";
+                const fallbackJar = renderJarSilhouette(sizeObj.label, product.name);
+
+                return `
+                    <article class="product-card">
+                        <div>
+                            <div class="card-top-bar">
+                                <span class="pill-tag">${product.badge}</span>
+                                <div class="mini-actions">
+                                    ${product.hasNutrition ? `
+                                        <button type="button" class="btn-ghost-sm ${mode === "front" ? "active" : ""}" onclick="setViewMode('${product.id}', 'front')">Front</button>
+                                        <button type="button" class="btn-ghost-sm ${mode === "nutrition" ? "active" : ""}" onclick="setViewMode('${product.id}', 'nutrition')">Nutrition</button>
+                                    ` : ""}
+                                    <button type="button" class="btn-ghost-sm" onclick="triggerPhotoUpload('${product.id}', '${sizeObj.label}')">Photo</button>
+                                </div>
+                            </div>
+
+                            <div class="visual-stage" style="height:175px; margin-bottom:12px;">
+                                ${renderCardVisual(product.id, sizeObj.label, product.name, fallbackJar)}
+                            </div>
+
+                            <h3 class="card-title">${product.name}</h3>
+                            <div class="sinhala-sub">${product.sinhala}</div>
+                            <p class="card-desc">${product.desc}</p>
+                        </div>
+
+                        <div>
+                            <div class="size-row" style="margin-bottom:12px;">
+                                ${product.sizes.map((s) => `
+                                    <button type="button" class="size-btn ${s.label === sizeObj.label ? "active" : ""}" onclick="selectSize('${product.id}', '${s.label}')">
+                                        ${s.label}
+                                    </button>
+                                `).join("")}
+                            </div>
+
+                            <div class="price-add-row">
+                                <div>
+                                    <span class="price-label">Price (${sizeObj.label})</span>
+                                    <span class="price-val">${formatRs(sizeObj.price)}</span>
+                                </div>
+                                <button type="button" class="btn-add" onclick="handleAddOrInquire('${product.id}')">
+                                    ${sizeObj.price !== null ? "Add to Order +" : "Inquire on WhatsApp"}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderBeeswaxGrid() {
+            const grid = document.getElementById("beeswaxGrid");
+            grid.innerHTML = BEESWAX_ITEMS.map((item) => {
+                const defaultLabel = `<div style="font-weight:700; color:var(--honey-deep); font-size:1rem;">✦ ${item.name}</div>`;
+                return `
+                    <article class="product-card">
+                        <div>
+                            <div class="card-top-bar">
+                                <span class="pill-tag">${item.badge}</span>
+                                <button type="button" class="btn-ghost-sm" onclick="triggerPhotoUpload('${item.id}', 'standard')">Photo</button>
+                            </div>
+                            <div class="visual-stage" style="height:165px; margin-bottom:12px;">
+                                ${renderCardVisual(item.id, "standard", item.name, defaultLabel)}
+                            </div>
+                            <h3 class="card-title">${item.name}</h3>
+                            <div class="sinhala-sub">${item.sinhala}</div>
+                            <p class="card-desc">${item.desc}</p>
+                        </div>
+                        <div class="price-add-row">
+                            <div>
+                                <span class="price-label">Availability</span>
+                                <span class="price-val" style="font-size:0.98rem;">Ask on WhatsApp</span>
+                            </div>
+                            <button type="button" class="btn-add" onclick="openWhatsAppDirect('Hello Pure Ceylon Honey, I would like to inquire about ${item.name} (${item.sinhala}).')">
+                                Inquire on WhatsApp →
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function selectSize(productId, sizeLabel) {
+            state.selectedSizeByProduct[productId] = sizeLabel;
+            renderAll();
+        }
+
+        function setViewMode(productId, mode) {
+            state.viewModeByProduct[productId] = mode;
+            renderAll();
+        }
+
+        function triggerPhotoUpload(productId, sizeLabel) {
+            state.pendingUploadKey = getPhotoKey(productId, sizeLabel);
+            document.getElementById("photoUploadInput").click();
+        }
+
+        document.getElementById("photoUploadInput").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !state.pendingUploadKey) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.uploadedPhotos[state.pendingUploadKey] = reader.result;
+                state.pendingUploadKey = null;
+                e.target.value = "";
+                renderAll();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById("brandLogoBtn").addEventListener("click", () => {
+            document.getElementById("logoUploadInput").click();
+        });
+
+        document.getElementById("logoUploadInput").addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.customLogo = reader.result;
+                e.target.value = "";
+                renderLogos();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function handleAddOrInquire(productId) {
+            const product = HONEY_PRODUCTS.find((p) => p.id === productId);
+            if (!product) return;
+            const sizeLabel = state.selectedSizeByProduct[product.id];
+            const sizeObj = product.sizes.find((s) => s.label === sizeLabel) || product.sizes[0];
+
+            if (sizeObj.price === null) {
+                openWhatsAppDirect(`Hello Pure Ceylon Honey, I would like to inquire about ${product.name} (${sizeObj.label}).`);
+                return;
+            }
+
+            const existing = state.cart.find((c) => c.key === `${product.id}_${sizeObj.label}`);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({
+                    key: `${product.id}_${sizeObj.label}`,
+                    name: product.name,
+                    size: sizeObj.label,
+                    unitPrice: sizeObj.price,
+                    qty: 1
+                });
+            }
+            renderCart();
+            openCart();
+        }
+
+        function changeQty(key, delta) {
+            const item = state.cart.find((c) => c.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart = state.cart.filter((c) => c.key !== key);
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const totalCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalAmount = state.cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+            document.getElementById("navCartCount").textContent = totalCount;
+            document.getElementById("cartTotalVal").textContent = formatRs(totalAmount);
+
+            const box = document.getElementById("cartItemsContainer");
+            if (state.cart.length === 0) {
+                box.innerHTML = `<p style="font-size:0.88rem; color:var(--ink-muted); padding:16px 0;">Your order cart is currently empty. Select a size and tap <strong>Add to Order +</strong>.</p>`;
+                return;
+            }
+
+            box.innerHTML = state.cart.map((item) => `
+                <div class="cart-item">
+                    <div>
+                        <div style="font-weight:700; font-size:0.9rem;">${item.name} (${item.size})</div>
+                        <div style="font-size:0.8rem; color:var(--honey-deep); font-weight:700;">${formatRs(item.unitPrice * item.qty)}</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.key}', -1)">−</button>
+                        <span style="font-weight:700; min-width:18px; text-align:center;">${item.qty}</span>
+                        <button type="button" class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openWhatsAppDirect(text) {
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        document.getElementById("sendWhatsAppOrderBtn").addEventListener("click", () => {
+            if (state.cart.length === 0) {
+                openWhatsAppDirect("Hello Pure Ceylon Honey, I would like to place an order.");
+                return;
+            }
+            const name = document.getElementById("customerNameInput").value.trim() || "Customer";
+            const addr = document.getElementById("customerAddressInput").value.trim() || "Not specified";
+            const lines = state.cart.map((i) => `• ${i.name} (${i.size}) x${i.qty} = ${formatRs(i.unitPrice * i.qty)}`);
+            const total = state.cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+
+            const message = [
+                "Hello Pure Ceylon Honey, I would like to order:",
+                ...lines,
+                `Total: ${formatRs(total)}`,
+                `Name: ${name}`,
+                `Address: ${addr}`
+            ].join("\n");
+
+            openWhatsAppDirect(message);
+        });
+
+        const cartDrawer = document.getElementById("cartDrawer");
+        function openCart() {
+            cartDrawer.classList.add("open");
+        }
+        function closeCart() {
+            cartDrawer.classList.remove("open");
+        }
+
+        document.getElementById("openCartBtn").addEventListener("click", openCart);
+        document.getElementById("heroOrderBtn").addEventListener("click", openCart);
+        document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+        document.getElementById("clearCartBtn").addEventListener("click", () => {
+            state.cart = [];
+            renderCart();
+        });
+        cartDrawer.addEventListener("click", (e) => {
+            if (e.target === cartDrawer) closeCart();
+        });
+
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const mobileDrawer = document.getElementById("mobileDrawer");
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileDrawer.classList.toggle("open");
+        });
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+            link.addEventListener("click", () => mobileDrawer.classList.remove("open"));
+        });
+
+        function renderAll() {
+            renderLogos();
+            renderFeaturedHoneycomb();
+            renderHoneyProductsGrid();
+            renderBeeswaxGrid();
+            renderCart();
+        }
+
+        document.getElementById("yearSpan").textContent = new Date().getFullYear();
+        renderAll();
+    </script>
+</body>
+</html>
