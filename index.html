@@ -107,49 +107,25 @@
         }
 
         .brand-logo-img {
-            height: 42px;
-            width: 66px;
-            border-radius: 10px;
+            height: 52px;
+            width: auto;
+            max-width: 175px;
             object-fit: contain;
-            background: #ffffff;
-            border: 1px solid var(--border);
-            padding: 2px;
+            background: transparent;
+            border: none;
+            padding: 0;
+            mix-blend-mode: multiply;
             flex-shrink: 0;
         }
 
         .footer-logo-img {
-            height: 58px;
-            width: 92px;
-            border-radius: 12px;
+            height: 68px;
+            width: auto;
+            max-width: 210px;
             object-fit: contain;
             background: #ffffff;
-            border: 1px solid rgba(243, 193, 104, 0.45);
-            padding: 3px;
-        }
-
-        .brand-title-text {
-            display: block;
-            font-size: 1.18rem;
-            font-weight: 700;
-            line-height: 1.08;
-            color: var(--ink-dark);
-        }
-
-        .brand-sub-text {
-            display: block;
-            font-size: 0.66rem;
-            color: var(--ink-muted);
-            font-weight: 600;
-            line-height: 1.25;
-        }
-
-        @media (min-width: 640px) {
-            .brand-title-text {
-                font-size: 1.35rem;
-            }
-            .brand-sub-text {
-                font-size: 0.7rem;
-            }
+            border-radius: 12px;
+            padding: 6px 10px;
         }
 
         .nav-links {
@@ -669,6 +645,120 @@
             background: var(--honey-deep);
         }
 
+        /* Beekeeping Equipment Custom Card */
+        .apiary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .apiary-visual-box {
+            position: relative;
+            height: 190px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, #faf6ec 0%, #f2e8d4 100%);
+            border: 1px solid #eed9ae;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 12px;
+        }
+
+        .apiary-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #3d3522;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            z-index: 2;
+        }
+
+        .apiary-upload-btn {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: #fff;
+            color: var(--ink-dark);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            padding: 5px 12px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            z-index: 2;
+        }
+
+        .apiary-option-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px 0;
+        }
+
+        .apiary-opt-btn {
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid #eadcbe;
+            background: #fbf6eb;
+            color: #3d3522;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .apiary-opt-btn.active {
+            background: var(--forest-deep);
+            color: #fff;
+            border-color: var(--forest-deep);
+        }
+
+        .apiary-price-pill {
+            display: inline-block;
+            background: #fdf6e3;
+            border: 1px solid #f0dfba;
+            color: var(--honey-deep);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            margin: 4px auto;
+        }
+
+        .btn-apiary-whatsapp {
+            width: 100%;
+            padding: 13px 18px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: var(--forest-deep);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.15s ease;
+        }
+
+        .btn-apiary-whatsapp:hover {
+            background: var(--forest);
+            transform: translateY(-1px);
+        }
+
         /* Beeswax Spotlight */
         .beeswax-grid {
             display: grid;
@@ -894,10 +984,6 @@
         <div class="container nav-inner">
             <button type="button" class="brand-logo-btn" id="brandLogoBtn" title="Click to customize logo image">
                 <span id="headerLogoContainer" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
-                <span style="min-width:0;">
-                    <span class="font-display brand-title-text">Pure Ceylon Honey</span>
-                    <span class="brand-sub-text">ස්වභාවික මී පැණි · Tap logo to upload</span>
-                </span>
             </button>
 
             <nav class="nav-links">
@@ -1090,7 +1176,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "94716979410";
-        const DEFAULT_LOGO_FILE = "IMG_9907.png";
+        const DEFAULT_LOGO_FILE = "image_797c48.jpg";
 
         const DEFAULT_PRODUCT_PHOTOS = {
             // Pure Bee Honey (50g, 200g, 250g, 400g, 600g)
@@ -1270,13 +1356,16 @@
             },
             {
                 id: "beekeeping-equipment",
-                name: "Beekeeping Equipment",
+                name: "Beekeeping Products & Equipment",
                 sinhala: "මී මැසි පාලන උපකරණ",
-                badge: "Apiary Gear",
-                desc: "Essential tools and equipment for beekeepers. Contact for availability.",
+                badge: "APIARY GEAR",
+                desc: "Complete Sri Lankan beekeeping gear, wooden hives, protective suits, and apiary tools.",
                 hasNutrition: false,
+                isApiarySpecial: true,
                 sizes: [
-                    { label: "Inquire", price: null }
+                    { label: "Bee Boxes", price: null },
+                    { label: "Smokers & Veils", price: null },
+                    { label: "Full Starter Kit", price: null }
                 ]
             }
         ];
@@ -1326,6 +1415,19 @@
                     <ellipse cx="24" cy="14" rx="5.5" ry="4" fill="#d98a1c"/>
                     <text x="24" y="29" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14" fill="${textColor}">Pure Ceylon</text>
                     <text x="24" y="37" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.8" fill="${subColor}">HONEY</text>
+                </svg>
+            `;
+        }
+
+        function renderHiveSvg() {
+            return `
+                <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M18 32L50 12L82 32H18Z" fill="#172717"/>
+                    <rect x="24" y="32" width="52" height="24" rx="5" fill="#f39c12" stroke="#1d261b" stroke-width="2"/>
+                    <rect x="40" y="42" width="20" height="4" rx="2" fill="#1d261b"/>
+                    <rect x="24" y="56" width="52" height="26" rx="5" fill="#d98a1c" stroke="#1d261b" stroke-width="2"/>
+                    <rect x="40" y="66" width="20" height="4" rx="2" fill="#1d261b"/>
+                    <rect x="34" y="77" width="32" height="5" rx="2" fill="#1d261b"/>
                 </svg>
             `;
         }
@@ -1482,6 +1584,53 @@
                 const sizeObj = product.sizes.find((s) => s.label === selectedLabel) || product.sizes[0];
                 const mode = state.viewModeByProduct[product.id] || "front";
                 const fallbackJar = renderJarSilhouette(sizeObj.label, product.name);
+
+                if (product.isApiarySpecial) {
+                    const photoSrc = findBestPhotoForProduct(product.id, sizeObj.label);
+                    const visualContent = photoSrc
+                        ? `<img src="${photoSrc}" alt="${product.name}" class="custom-photo" onerror="this.outerHTML = renderHiveSvg();" />`
+                        : renderHiveSvg();
+
+                    return `
+                        <article class="apiary-card">
+                            <div class="apiary-visual-box">
+                                <span class="apiary-badge">${product.badge}</span>
+                                ${visualContent}
+                                <button type="button" class="apiary-upload-btn" onclick="triggerPhotoUpload('${product.id}', '${sizeObj.label}')">
+                                    Upload Photo
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="sinhala-sub" style="margin-bottom:2px;">${product.sinhala}</div>
+                                <h3 class="card-title" style="font-size:1.6rem;">${product.name}</h3>
+
+                                <div style="font-size:0.82rem; font-weight:700; color:var(--ink-dark); margin-top:10px; margin-bottom:6px;">
+                                    Select Option:
+                                </div>
+                                <div class="apiary-option-row">
+                                    ${product.sizes.map((s) => `
+                                        <button type="button" class="apiary-opt-btn ${s.label === sizeObj.label ? "active" : ""}" onclick="selectSize('${product.id}', '${s.label}')">
+                                            ${s.label}
+                                        </button>
+                                    `).join("")}
+                                </div>
+
+                                <div style="margin:8px 0;">
+                                    <span class="apiary-price-pill">${sizeObj.label.toUpperCase()} • PRICE ON WHATSAPP</span>
+                                </div>
+
+                                <p class="card-desc" style="max-width:340px; margin:8px auto 12px;">
+                                    ${product.desc}
+                                </p>
+                            </div>
+
+                            <button type="button" class="btn-apiary-whatsapp" onclick="openWhatsAppDirect('Hello Pure Ceylon Honey, I would like to ask the price for Beekeeping Equipment (${sizeObj.label}).')">
+                                Ask Price on WhatsApp →
+                            </button>
+                        </article>
+                    `;
+                }
 
                 return `
                     <article class="product-card">
