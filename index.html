@@ -75,7 +75,7 @@
             padding: 0 16px;
         }
 
-        /* Luxury Centered Header */
+        /* Luxury Centered Header (Enlarged Logo) */
         header {
             position: sticky;
             top: 0;
@@ -87,9 +87,9 @@
 
         .nav-inner-luxury {
             display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            grid-template-columns: auto minmax(0, 1fr) auto;
             align-items: center;
-            min-height: 78px;
+            min-height: 86px;
             gap: 10px;
         }
 
@@ -133,12 +133,13 @@
             border: none;
             cursor: pointer;
             padding: 4px;
+            width: 100%;
         }
 
         .brand-logo-img {
-            height: 54px;
+            height: 68px;
             width: auto;
-            max-width: 180px;
+            max-width: 230px;
             object-fit: contain;
             background: transparent;
             border: none;
@@ -146,10 +147,17 @@
             mix-blend-mode: multiply;
         }
 
+        @media (min-width: 920px) {
+            .brand-logo-img {
+                height: 76px;
+                max-width: 260px;
+            }
+        }
+
         .footer-logo-img {
-            height: 68px;
+            height: 74px;
             width: auto;
-            max-width: 210px;
+            max-width: 220px;
             object-fit: contain;
             background: #ffffff;
             border-radius: 12px;
@@ -848,24 +856,6 @@
             border-color: var(--forest-deep);
         }
 
-        .btn-apiary-whatsapp {
-            width: 100%;
-            padding: 13px 18px;
-            border-radius: var(--radius-pill);
-            border: none;
-            background: var(--forest-deep);
-            color: #fff;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: background 0.18s ease, transform 0.15s ease;
-        }
-
-        .btn-apiary-whatsapp:hover {
-            background: var(--forest);
-            transform: translateY(-1px);
-        }
-
         /* Beeswax Spotlight */
         .beeswax-grid {
             display: grid;
@@ -1222,7 +1212,7 @@
                     <h2>Apiary Gear & Protective Equipment</h2>
                 </div>
                 <p>
-                    Select a variant or size to inquire on WhatsApp, or tap <strong>Upload Photo</strong> to preview your own equipment photos.
+                    Select a variant or size to view official Rs. prices and add directly to your WhatsApp order, or tap <strong>Upload Photo</strong> to preview your own images.
                 </p>
             </div>
 
@@ -1526,7 +1516,11 @@
                     "Suitable for hobby & commercial keepers"
                 ],
                 defaultPhoto: "bee-box.jpg",
-                variants: ["4 Frame", "8 Frame", "Old 6 Frame"]
+                variants: [
+                    { label: "4 Frame", price: 2000 },
+                    { label: "8 Frame", price: 3000 },
+                    { label: "Old 6 Frame", price: null }
+                ]
             },
             {
                 id: "smoker",
@@ -1540,7 +1534,10 @@
                     "Built for regular field use"
                 ],
                 defaultPhoto: "IMG_9924.png",
-                variants: ["Galvanized Smoker", "Stainless Steel (Heat Shield)"]
+                variants: [
+                    { label: "Galvanized", price: 2000 },
+                    { label: "Stainless Steel", price: 5000 }
+                ]
             },
             {
                 id: "bee-veil",
@@ -1554,7 +1551,10 @@
                     "Quick-wear protection for inspections"
                 ],
                 defaultPhoto: "bee-veil.jpg",
-                variants: ["One Size", "Wholesale"]
+                variants: [
+                    { label: "One Size", price: 1500 },
+                    { label: "Wholesale", price: null }
+                ]
             },
             {
                 id: "full-body-bee-suit",
@@ -1568,7 +1568,10 @@
                     "Ideal for commercial & new beekeepers"
                 ],
                 defaultPhoto: "full-body-bee-suit.jpg",
-                variants: ["S / M / L / XL", "Made to Order"]
+                variants: [
+                    { label: "Full Kit", price: 5000 },
+                    { label: "Made to Order", price: null }
+                ]
             }
         ];
 
@@ -1606,7 +1609,7 @@
         });
 
         APIARY_EQUIPMENT_ITEMS.forEach((item) => {
-            state.selectedSizeByProduct[item.id] = item.variants[0];
+            state.selectedSizeByProduct[item.id] = item.variants[0].label;
         });
 
         function formatRs(amount) {
@@ -1618,7 +1621,7 @@
             const textColor = lightText ? "#ffffff" : "#1d261b";
             const subColor = lightText ? "#f3c168" : "#556052";
             return `
-                <svg width="46" height="36" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg width="48" height="38" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M5 17C16 11 32 11 43 17" stroke="#d98a1c" stroke-width="2.5" stroke-linecap="round"/>
                     <ellipse cx="24" cy="14" rx="5.5" ry="4" fill="#d98a1c"/>
                     <text x="24" y="29" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="14" fill="${textColor}">Pure Ceylon</text>
@@ -1779,6 +1782,34 @@
             }).join("");
         }
 
+        function handleAddEquipment(itemId) {
+            const item = APIARY_EQUIPMENT_ITEMS.find((i) => i.id === itemId);
+            if (!item) return;
+            const variantLabel = state.selectedSizeByProduct[item.id];
+            const variantObj = item.variants.find((v) => v.label === variantLabel) || item.variants[0];
+
+            if (variantObj.price === null) {
+                openWhatsAppDirect(`Hello Pure Ceylon Honey, I would like to ask the price for ${item.name} (${variantObj.label}).`);
+                return;
+            }
+
+            const key = `${item.id}_${variantObj.label}`;
+            const existing = state.cart.find((c) => c.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({
+                    key,
+                    name: item.name,
+                    size: variantObj.label,
+                    unitPrice: variantObj.price,
+                    qty: 1
+                });
+            }
+            renderCart();
+            openCart();
+        }
+
         function renderApiaryCatalogGrid() {
             const grid = document.getElementById("apiaryCatalogGrid");
             const q = state.searchQuery.toLowerCase().trim();
@@ -1792,8 +1823,9 @@
             }
 
             grid.innerHTML = items.map((item) => {
-                const activeVariant = state.selectedSizeByProduct[item.id] || item.variants[0];
-                const uploaded = state.uploadedPhotos[getPhotoKey(item.id, activeVariant)]
+                const activeLabel = state.selectedSizeByProduct[item.id] || item.variants[0].label;
+                const activeVariantObj = item.variants.find((v) => v.label === activeLabel) || item.variants[0];
+                const uploaded = state.uploadedPhotos[getPhotoKey(item.id, activeVariantObj.label)]
                     || Object.entries(state.uploadedPhotos).find(([k, v]) => k.startsWith(`${item.id}__`) && Boolean(v))?.[1];
                 const photoSrc = uploaded || item.defaultPhoto;
 
@@ -1820,7 +1852,7 @@
                         <div class="apiary-sheet-stage">
                             <span class="apiary-badge">${item.code}</span>
                             ${visualHtml}
-                            <button type="button" class="apiary-upload-btn" onclick="triggerPhotoUpload('${item.id}', '${activeVariant}')">
+                            <button type="button" class="apiary-upload-btn" onclick="triggerPhotoUpload('${item.id}', '${activeVariantObj.label}')">
                                 Upload Photo
                             </button>
                         </div>
@@ -1829,21 +1861,27 @@
                             ${item.variants.map((v) => `
                                 <button
                                     type="button"
-                                    class="apiary-variant-chip ${v === activeVariant ? "active" : ""}"
-                                    onclick="selectSize('${item.id}', '${v}')"
+                                    class="apiary-variant-chip ${v.label === activeVariantObj.label ? "active" : ""}"
+                                    onclick="selectSize('${item.id}', '${v.label}')"
                                 >
-                                    ${v}
+                                    ${v.label}
                                 </button>
                             `).join("")}
                         </div>
 
-                        <button
-                            type="button"
-                            class="btn-apiary-whatsapp"
-                            onclick="openWhatsAppDirect('Hello Pure Ceylon Honey, I would like to ask the price for ${item.name} (${activeVariant}).')"
-                        >
-                            Ask Price on WhatsApp (${activeVariant}) →
-                        </button>
+                        <div class="price-add-row">
+                            <div>
+                                <span class="price-label">Price (${activeVariantObj.label})</span>
+                                <span class="price-val">${formatRs(activeVariantObj.price)}</span>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn-add"
+                                onclick="handleAddEquipment('${item.id}')"
+                            >
+                                ${activeVariantObj.price !== null ? "Add to Order +" : "Ask on WhatsApp"}
+                            </button>
+                        </div>
                     </article>
                 `;
             }).join("");
@@ -2019,15 +2057,12 @@
         /* Promo Carousel Controls */
         const promoCarousel = document.getElementById("promoCarousel");
         const carouselCounter = document.getElementById("carouselCounter");
-        let carouselPage = 1;
         document.getElementById("carouselPrevBtn").addEventListener("click", () => {
             promoCarousel.scrollBy({ left: -promoCarousel.clientWidth, behavior: "smooth" });
-            carouselPage = 1;
             carouselCounter.textContent = "1 / 2";
         });
         document.getElementById("carouselNextBtn").addEventListener("click", () => {
             promoCarousel.scrollBy({ left: promoCarousel.clientWidth, behavior: "smooth" });
-            carouselPage = 2;
             carouselCounter.textContent = "2 / 2";
         });
 
